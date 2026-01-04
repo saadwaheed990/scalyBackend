@@ -1,23 +1,11 @@
-import mysql from 'mysql';
+// SQL database support has been removed in favor of Firebase Authentication.
+// This file is retained as a stub to prevent import-time errors, but any
+// attempt to use it will throw a helpful error to indicate the migration.
 
-const pool = mysql.createPool({
-  connectionLimit: 10,
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'scaly',
-});
+export const query = () => {
+  throw new Error('SQL database removed: this project uses Firebase Authentication and does not use MySQL anymore.');
+};
 
-export const query = (sql, params = []) =>
-  new Promise((resolve, reject) => {
-    pool.query(sql, params, (err, results) => {
-      if (err) {
-        return reject(err);
-      }
-      return resolve(results);
-    });
-  });
-
-export default pool;
+export default null;
 
 
